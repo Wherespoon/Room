@@ -22,4 +22,11 @@ iPhone 用 Safari 打開，按「分享 → 加入主畫面」，就能全螢幕
 
 - `index.html`：整個網頁
 - `v/`、`v/n/`：白天和夜晚的角色影片；`v/occ.json`：角色擋住窗戶的輪廓
-- `i/`：圖片與圖示；`m/`：背景音樂（在設定裡開關，目前使用 `fresh.mp3`）
+- `i/`：圖片與圖示；`m/`：背景音樂（在設定裡開關，可選 `piano.mp3` 純鋼琴或 `guitar.mp3` 純吉他）
+
+## 音樂取樣來源
+
+背景音樂是原創曲，琴音使用以下開放授權取樣（皆為 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，有剪輯與調音）：
+
+- 鋼琴：Salamander Grand Piano V3，Alexander Holm
+- 吉他：[tonejs-instruments](https://github.com/Makefully-Studios/tonejs-instruments) 的 guitar-nylon
