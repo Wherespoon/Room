@@ -9,7 +9,7 @@
 - 時鐘、日期和即時天氣（資料來源 Open-Meteo，城市可在設定更換）
 - 清晨、白天、黃昏、夜晚的光線依日出日落變化，夜晚窗外是夜景
 - 雨、雪、霧、雷雨只出現在窗外
-- 簡易對話，或把訊息帶到 ChatGPT、Claude、Perplexity、Gemini
+- 簡易對話，或把訊息帶到 ChatGPT、Claude、Muse、Gemini
 - 右側按鈕可以自己新增、修改和排序
 
 iPhone 用 Safari 打開，按「分享 → 加入主畫面」，就能全螢幕使用。
