@@ -423,10 +423,10 @@ let ac=null;const mus={on:false,wait:false,err:'',buf:{}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mus.on)ac.resume().catch(()=>{})});
 function unlock(){try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}}
 function chime(){if(!ac)return;[659,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.22;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)})}
-const TUNE={piano:'純鋼琴',guitar:'吉他卡農'},LOOP={piano:50,guitar:75},tuneOf=()=>TUNE[cfg().tune]?cfg().tune:'piano';
+const TUNE={piano:'純鋼琴',guitar:'民謠吉他'},LOOP={piano:50,guitar:75},tuneOf=()=>TUNE[cfg().tune]?cfg().tune:'piano';
 function hush(){if(!mus.src)return;const{src,g}=mus,t=ac.currentTime;mus.src=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);src.stop(t+.9)}
 async function play(){unlock();if(!ac||mus.wait)return;mus.err='';mus.wait=true;mus.stop=false;build(true);let k;
-  try{do{k=tuneOf();mus.buf[k]??=await ac.decodeAudioData(await(await fetch('m/'+k+'.mp3?v=2')).arrayBuffer())}while(k!==tuneOf());
+  try{do{k=tuneOf();mus.buf[k]??=await ac.decodeAudioData(await(await fetch('m/'+k+'.mp3?v=3')).arrayBuffer())}while(k!==tuneOf());
     hush();if(mus.stop){mus.on=mus.wait=false;build(true);return}const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=mus.buf[k];s.loop=true;s.loopStart=1;s.loopEnd=1+LOOP[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k==='guitar'?1:.7,t+1.2);s.connect(g).connect(ac.destination);s.start(0,1.98);Object.assign(mus,{src:s,g,on:true})}   // 檔案前 2 秒是接續用的尾音
   catch{hush();mus.on=false;mus.err='音樂沒有載入成功，再點一次試試。'}
   mus.wait=false;build(true)}
